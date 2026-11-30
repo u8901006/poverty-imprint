@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Poverty Imprint 研究日報 - 2026-12-01</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--accent-light:#f4e4d4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at top,#fff6ea 0%,var(--bg) 55%,#ead8c6 100%);color:var(--text);font-family:'Inter','Noto Serif TC',serif;line-height:1.7;padding:2rem 1rem;min-height:100vh}
+.container{max-width:880px;margin:0 auto}
+.report-header{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--line)}
+.logo{font-size:3rem;margin-bottom:0.5rem}
+h1{font-size:1.8rem;font-weight:700;color:var(--accent);font-family:'Noto Serif TC',serif;margin-bottom:0.25rem}
+h2{font-size:1.3rem;font-weight:600;color:var(--accent);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.1rem;font-weight:600;line-height:1.5;margin-bottom:0.5rem}
+.subtitle{color:var(--muted);font-size:0.95rem}
+.date{font-size:1.1rem;font-weight:600;color:var(--muted);margin-top:0.5rem}
+.stats{display:flex;gap:1.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.stat-item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0.5rem 1rem;font-size:0.85rem;color:var(--muted)}
+.paper-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;animation:fadeIn 0.6s ease-out both}
+.paper-card:nth-child(n){animation-delay:calc(var(--idx,0)*0.08s)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.paper-meta{display:flex;gap:0.75rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;font-size:0.8rem}
+.paper-journal{background:var(--accent);color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-weight:500;font-size:0.75rem}
+.paper-date{color:var(--muted)}
+.paper-doi{color:var(--accent);text-decoration:none;font-weight:500;border:1px solid var(--accent-soft);padding:0.1rem 0.5rem;border-radius:4px;font-size:0.75rem}
+.paper-doi:hover{background:var(--accent-soft)}
+.paper-title{color:var(--text);font-family:'Noto Serif TC',serif;font-size:1.05rem;font-weight:600;line-height:1.6}
+.paper-authors{color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem}
+.paper-abstract{color:var(--text);font-size:0.9rem;line-height:1.8;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--line)}
+.no-papers{color:var(--muted);text-align:center;padding:3rem 1rem;font-size:1rem}
+.overall-summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem;line-height:1.9;font-size:0.95rem}
+.topic-distribution{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
+.topic-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem}
+.topic-label{min-width:180px;font-size:0.85rem;color:var(--text);text-align:right;flex-shrink:0}
+.topic-bar{flex:1;background:var(--bg);border-radius:6px;overflow:hidden;height:24px}
+.topic-bar-fill{background:linear-gradient(90deg,var(--accent),#b36b3f);height:100%;border-radius:6px;display:flex;align-items:center;padding-left:0.5rem;color:#fff;font-size:0.75rem;font-weight:500;min-width:0;transition:width 0.6s ease}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:1rem 0}
+.pico-item{background:var(--bg);border-radius:6px;padding:0.75rem}
+.pico-label{font-size:0.7rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}
+.pico-value{font-size:0.85rem;color:var(--text);line-height:1.5}
+.badge{display:inline-block;padding:0.2rem 0.7rem;border-radius:12px;font-size:0.75rem;font-weight:600;margin-top:0.5rem}
+.badge-high{background:#d4edda;color:#155724}
+.badge-medium{background:#fff3cd;color:#856404}
+.badge-low{background:#e2e3e5;color:#383d41}
+.findings{margin:0.75rem 0;padding-left:1.25rem}
+.findings li{font-size:0.88rem;color:var(--text);line-height:1.7;margin-bottom:0.3rem}
+.keywords{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.75rem}
+.keyword-pill{background:var(--accent-soft);color:var(--accent);padding:0.15rem 0.6rem;border-radius:12px;font-size:0.75rem;font-weight:500}
+.category-section{margin-bottom:2.5rem}
+.category-title{font-size:1.15rem;font-weight:600;color:var(--accent);margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:0.5rem}
+.category-count{background:var(--accent-soft);color:var(--accent);font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:10px;font-weight:600}
+.report-footer{margin-top:3rem;padding-top:2rem;border-top:2px solid var(--line);text-align:center}
+.footer-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.footer-btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;transition:all 0.2s;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.footer-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.footer-btn.coffee{background:#ffdd00;border-color:#e6c800;color:#2b2118}
+.footer-btn.coffee:hover{background:#ffe533}
+.footer-note{color:var(--muted);font-size:0.8rem;margin-top:0.75rem}
+@media(max-width:640px){.pico-grid{grid-template-columns:1fr}.topic-row{flex-direction:column;align-items:flex-start}.topic-label{text-align:left;min-width:auto}.stats{flex-direction:column;align-items:center}.footer-links{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="report-header">
+    <div class="logo">&#128300;</div>
+    <h1>Poverty Imprint 研究日報</h1>
+    <p class="subtitle">貧窮印記：跨領域研究每日精選</p>
+    <p class="date">2026-12-01</p>
+    <div class="stats">
+      <span class="stat-item">&#128196; 40 篇文獻</span>
+      <span class="stat-item">&#9888; AI 分析暫時無法使用，僅顯示原始摘要</span>
+    </div>
+  </header>
+  <section class="papers-section">
+    <h2>&#128209; 文獻列表</h2>
+    
+    <div class="paper-card" data-pmid="43098607" style="animation-delay:0s">
+      <div class="paper-meta">
+        <span class="paper-journal">Arch Psychiatr Nurs</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.apnu.2026.152260" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Social determinants of health and well-being in the general population of Jordan: A PLS-SEM analysis of psychological distress and health behavior pathways.</h3>
+      <p class="paper-authors">Shdaifat E, Harb EM, Shudayfat T, Alshowkan A</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43098602" style="animation-delay:0.08s">
+      <div class="paper-meta">
+        <span class="paper-journal">Arch Psychiatr Nurs</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.apnu.2026.152254" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Typologies of mental health help-seeking attitudes among employed men: A Q-methodological approach.</h3>
+      <p class="paper-authors">Shin HS, Park SJ</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43061475" style="animation-delay:0.16s">
+      <div class="paper-meta">
+        <span class="paper-journal">SSM Popul Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.ssmph.2026.101994" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The mediating role of health-related behaviors in the association between socioeconomic status and allostatic load: a causal mediation analysis.</h3>
+      <p class="paper-authors">Pförtner TK, Schwichtenberg J, Mavarani L, Schmidt B</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43023012" style="animation-delay:0.24s">
+      <div class="paper-meta">
+        <span class="paper-journal">AJPM Focus</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.focus.2026.100537" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Life&#39;s Essential 8 and Depression in the U.S.: Findings From National Health and Nutrition Examination Survey.</h3>
+      <p class="paper-authors">Enyeji AM, Roland AD, Forbes J, Wetzell D</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43000178" style="animation-delay:0.32s">
+      <div class="paper-meta">
+        <span class="paper-journal">Fam Process</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e70220.%20doi%3A%2010.1111%2Ffamp.70220" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Implications of Economic Hardship for Child Well-Being in Active and Reserve Component U.S. Military Families: Applying the Family Stress Model.</h3>
+      <p class="paper-authors">Lucier-Greer M, Saxey MT, Hanson E, O&#39;Neal CW et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42995450" style="animation-delay:0.4s">
+      <div class="paper-meta">
+        <span class="paper-journal">Appl Psychol Health Well Being</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e70243.%20doi%3A%2010.1111%2Faphw.70243" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Setting the tone: The effect of leaders&#39; mental health disclosure on follower perceptions and intentions.</h3>
+      <p class="paper-authors">Dael N, Meister A, Thatcher SMB</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42991974" style="animation-delay:0.48s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Child Adolesc Trauma</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1007%2Fs40653-026-00941-z" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The Prevalence and Factors Associated with Symptoms of Post-Traumatic Stress Disorder (ptsd) Among Adolescents Aged 15-18 in Western Cape, South Africa.</h3>
+      <p class="paper-authors">Ngcakani-Mtati C, Garman E, Ward-Smith C, Sorsdahl K et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42991912" style="animation-delay:0.56s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Child Adolesc Trauma</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1007%2Fs40653-026-00893-4" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Incorporating Childhood Identity-Based Discrimination into the Adverse Childhood Experiences Framework.</h3>
+      <p class="paper-authors">Powers EA, Lee M, Uribe AC, Galano MM</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42975915" style="animation-delay:0.64s">
+      <div class="paper-meta">
+        <span class="paper-journal">Eur J Psychotraumatol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F20008066.2026.2749239" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">How social media-induced secondary traumatic stress affects depression: a moderated mediation model of self-compassion and problematic social media use in college students.</h3>
+      <p class="paper-authors">Zhu S, Zhou J, Liu X</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42970979" style="animation-delay:0.72s">
+      <div class="paper-meta">
+        <span class="paper-journal">Clin Psychol Rev</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.cpr.2026.102812" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Why is lower family socio-economic status associated with conduct problems in children and adolescents? A systematic review of longitudinal studies.</h3>
+      <p class="paper-authors">Piotrowska PJ, McIntyre NA, Hales G, Frith M et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42963216" style="animation-delay:0.8s">
+      <div class="paper-meta">
+        <span class="paper-journal">Acad Radiol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.acra.2026.09.006" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Work Stress, Burnout and Depression among Radiology Residents: The Moderating Effect of Environment.</h3>
+      <p class="paper-authors">Gong P, Wang P, Yang Z, Zheng J et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42953945" style="animation-delay:0.88s">
+      <div class="paper-meta">
+        <span class="paper-journal">Emerg Med Australas</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e70382.%20doi%3A%2010.1111%2F1742-6723.70382" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Predictors of Return to Work Following Major Trauma in New Zealand.</h3>
+      <p class="paper-authors">Finlayson D, Logan S, Jemberie D, Quinn N et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42949102" style="animation-delay:0.96s">
+      <div class="paper-meta">
+        <span class="paper-journal">Sci Diabetes Self Manag Care</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1177%2F26350106261494544" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Financial Toxicity and Diabetes Distress in Adults With Elevated A1C: A Cross-Sectional Study.</h3>
+      <p class="paper-authors">Tolentino DA, Roca RPE 3rd, Wang C, Palao GMG et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42933225" style="animation-delay:1.04s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119900" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">&quot;I get anxious about looking anxious&quot;: A qualitative study of anxiety, depression, and workplace productivity among professional workers.</h3>
+      <p class="paper-authors">Lordan G</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42918252" style="animation-delay:1.12s">
+      <div class="paper-meta">
+        <span class="paper-journal">Arq Neuropsiquiatr</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1055%2Fs-0046-1829129" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Physical and psychological burden in RRMS: depression and fatigue beyond disease duration.</h3>
+      <p class="paper-authors">Eskut N, Aydin Demir E, Koskderelioglu A, Aktuna A</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42914074" style="animation-delay:1.2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Environ Res</span>
+        <span class="paper-date">2026 Dec 1</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.envres.2026.125987" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Nocturnal road traffic noise and sleep during mid-adulthood in urban settings: Examining sex and socioeconomic differences within the DAS-EP project.</h3>
+      <p class="paper-authors">Arregi A, Bereziartua A, Ballester F, Estarlich M et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42904313" style="animation-delay:1.28s">
+      <div class="paper-meta">
+        <span class="paper-journal">Glob Health Action</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F16549716.2026.2750047" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Pathways, consequences, and community-proposed responses to school discontinuation in rural eastern Uganda: a qualitative study.</h3>
+      <p class="paper-authors">Lee YJ, Edwards MD, Carrier AC, Reynolds C et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42902774" style="animation-delay:1.36s">
+      <div class="paper-meta">
+        <span class="paper-journal">Eur J Psychotraumatol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F20008066.2026.2739683" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Germany&#39;s Verschickungskinder: parent-child separation and mental health.</h3>
+      <p class="paper-authors">Yim IS, Rivera PJ, von Majewski K, Rohleder N et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42901026" style="animation-delay:1.44s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119944" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Custody arrangements and the mental health of adolescents and their parents in the United Kingdom: A longitudinal analysis using understanding society.</h3>
+      <p class="paper-authors">Gondek D, Bernardi L</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42896295" style="animation-delay:1.52s">
+      <div class="paper-meta">
+        <span class="paper-journal">Child Abuse Negl</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.chiabu.2026.108377" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Cumulative social determinants of health and long-term health outcomes among survivors of childhood sexual abuse: A retrospective chart review.</h3>
+      <p class="paper-authors">Ravi R, Feffer M, Jones M</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42885894" style="animation-delay:1.6s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Interpers Violence</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1177%2F08862605261493566" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Questions for the Study of Discrimination and Social Maltreatment in Victimization Research.</h3>
+      <p class="paper-authors">Briere J</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42879842" style="animation-delay:1.68s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119945" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Unemployment and mental health: Evidence of effect heterogeneity by social class in the UK.</h3>
+      <p class="paper-authors">Carrere R, Verhaeghe PP, Van Belle E</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42874524" style="animation-delay:1.76s">
+      <div class="paper-meta">
+        <span class="paper-journal">Burns</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.burns.2026.108236" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Non-recreational burn injuries are associated with worse pain interference and social integration: a Burn Model System Database Study.</h3>
+      <p class="paper-authors">Wang S, Insko B, McMullen K, Orton CM et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42874142" style="animation-delay:1.84s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119920" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Bringing it home: Couple health behavior discordance and the physiological returns to social participation in China.</h3>
+      <p class="paper-authors">Chen A, Ang S</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42872383" style="animation-delay:1.92s">
+      <div class="paper-meta">
+        <span class="paper-journal">Autism</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1177%2F13623613261489847" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Disparities in Social Determinants of Health and Health Outcomes Among Autistic Individuals Without Intellectual Disability in Middle-to-Late Adulthood.</h3>
+      <p class="paper-authors">Wu Z, Pu Y, Zhou W, Huang L et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42872175" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Lancet Reg Health Eur</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.lanepe.2026.101883" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Residential road traffic noise and incidence of depression in Denmark: a nationwide cohort study.</h3>
+      <p class="paper-authors">Kirkegaard AM, Poulsen AH, Thygesen LC, Raaschou-Nielsen O et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42860080" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119921" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Working-time patterns, job-related well-being, and turnover intentions among paid caregivers: a population-based longitudinal study.</h3>
+      <p class="paper-authors">Li LZ, Xu X</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42849339" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Child Abuse Negl</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.chiabu.2026.108330" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Uniformed families, unequal outcomes?: A multicenter retrospective study of non-accidental trauma in military and civilian children.</h3>
+      <p class="paper-authors">Patwardhan UM, Joskowitz K, Escobar MA Jr, Gallagher M et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42837848" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119878" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Buy or rent? Mental health risk trade-offs from job loss between homeownership and mortgage debt.</h3>
+      <p class="paper-authors">Berger M, Damiens J, Junna LM, Martikainen P</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42836799" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Adolesc Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jadohealth.2026.06.011" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Unmet and Overlooked Needs of Pregnant Adolescents and Young Mothers in Zimbabwe: The Mixed-Methods &quot;Kids With Kids&quot; Study.</h3>
+      <p class="paper-authors">Ndondo N, Martin K, Dauya E, Vromman M et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42827296" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Autism</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1177%2F13623613261486061" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Autism and Homelessness: Risk and Protective Factors in a Bayesian Analysis of Autistic Characteristics.</h3>
+      <p class="paper-authors">Osborn EJ, Young RL, Weber N, Fuss B</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42822380" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Psychoneuroendocrinology</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.psyneuen.2026.108027" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Biological sex, socioeconomic position, and stress physiology among Native Americans: Findings from the Oklahoma Study of Native American Pain Risk III.</h3>
+      <p class="paper-authors">Rhudy JL, Lowe TS, Trevino KN, Kell PA et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42812835" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Public Health Chall</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1002%2Fpuh2.70388" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The Kush Drug Epidemic in Sierra Leone: Public Health Implications, Socioeconomic Drivers and Health System Responses.</h3>
+      <p class="paper-authors">Turay A, Vandy A, Adebayo UO, Kolipha-Kamara MI et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42805365" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Am Acad Child Adolesc Psychiatry</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jaac.2026.09.008" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">2026 Annual Report: JAACAP Journals&#39; Work to Advance Science Regarding the Impacts of Structural and Social Determinants of Health on Children&#39;s Mental Health.</h3>
+      <p class="paper-authors">JAACAP Journals</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42777679" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Child Abuse Negl</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.chiabu.2026.108334" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Symptom-level associations between childhood trauma and academic defeat: A network analysis of 11,031 Chinese adolescents.</h3>
+      <p class="paper-authors">Yu Y, Wang Y, Gu L, Kang P et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42775466" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Br J Educ Psychol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1111%2Fbjep.70128" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The impact of teacher-student relationships on mental health and wellbeing in adolescents with poor reading and spelling skills.</h3>
+      <p class="paper-authors">Jones A, Burns E, McArthur G, Beyersmann E et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42767320" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Am J Kidney Dis</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1053%2Fj.ajkd.2026.06.012" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Mental Health, Neurodegenerative, and Cardiovascular Health of Korean Kidney Transplant Recipients in Single-Person Households.</h3>
+      <p class="paper-authors">Jeon J, Park Y, Kim M, Lee K et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42767014" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Epidemiol Popul Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jeph.2026.203791" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Associations of single parenting and sociodemographic factors with mental health among young adults.</h3>
+      <p class="paper-authors">Iyanda A, Adebisi O, Uchenna I, Chukwuemeka I et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42762662" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Midwifery</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.midw.2026.104988" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Dyadic coping and prenatal depressive symptoms in pregnant couples with threatened abortion after in vitro fertilization-embryo transfer: indirect associations through marital adjustment.</h3>
+      <p class="paper-authors">Chen H, Duan L, Li L, Sun D et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42730837" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Biol Trace Elem Res</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1007%2Fs12011-026-05336-7" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Association Between Iron Availability and Accelerated Biological Aging in Non-Anemic Women of Reproductive Age: A Nationally Representative Cross-Sectional Study.</h3>
+      <p class="paper-authors">Guo H, Wang Y, Guan Y, Yang P et al.</p>
+      
+    </div>
+  </section>
+  
+  <footer class="report-footer">
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" class="footer-btn" target="_blank" rel="noopener">&#127973; 李政洋身心診所首頁</a>
+      <a href="https://blog.leepsyclinic.com/" class="footer-btn" target="_blank" rel="noopener">&#128236; 訂閱電子報</a>
+      <a href="https://buymeacoffee.com/CYlee" class="footer-btn coffee" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+    </div>
+    <p class="footer-note">Poverty Imprint Research Daily &mdash; Powered by NVIDIA Nemotron</p>
+  </footer>
+</div>
+</body>
+</html>
