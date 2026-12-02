@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Poverty Imprint 研究日報 - 2026-12-02</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--accent-light:#f4e4d4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at top,#fff6ea 0%,var(--bg) 55%,#ead8c6 100%);color:var(--text);font-family:'Inter','Noto Serif TC',serif;line-height:1.7;padding:2rem 1rem;min-height:100vh}
+.container{max-width:880px;margin:0 auto}
+.report-header{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--line)}
+.logo{font-size:3rem;margin-bottom:0.5rem}
+h1{font-size:1.8rem;font-weight:700;color:var(--accent);font-family:'Noto Serif TC',serif;margin-bottom:0.25rem}
+h2{font-size:1.3rem;font-weight:600;color:var(--accent);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.1rem;font-weight:600;line-height:1.5;margin-bottom:0.5rem}
+.subtitle{color:var(--muted);font-size:0.95rem}
+.date{font-size:1.1rem;font-weight:600;color:var(--muted);margin-top:0.5rem}
+.stats{display:flex;gap:1.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.stat-item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0.5rem 1rem;font-size:0.85rem;color:var(--muted)}
+.paper-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;animation:fadeIn 0.6s ease-out both}
+.paper-card:nth-child(n){animation-delay:calc(var(--idx,0)*0.08s)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.paper-meta{display:flex;gap:0.75rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;font-size:0.8rem}
+.paper-journal{background:var(--accent);color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-weight:500;font-size:0.75rem}
+.paper-date{color:var(--muted)}
+.paper-doi{color:var(--accent);text-decoration:none;font-weight:500;border:1px solid var(--accent-soft);padding:0.1rem 0.5rem;border-radius:4px;font-size:0.75rem}
+.paper-doi:hover{background:var(--accent-soft)}
+.paper-title{color:var(--text);font-family:'Noto Serif TC',serif;font-size:1.05rem;font-weight:600;line-height:1.6}
+.paper-authors{color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem}
+.paper-abstract{color:var(--text);font-size:0.9rem;line-height:1.8;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--line)}
+.no-papers{color:var(--muted);text-align:center;padding:3rem 1rem;font-size:1rem}
+.overall-summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem;line-height:1.9;font-size:0.95rem}
+.topic-distribution{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
+.topic-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem}
+.topic-label{min-width:180px;font-size:0.85rem;color:var(--text);text-align:right;flex-shrink:0}
+.topic-bar{flex:1;background:var(--bg);border-radius:6px;overflow:hidden;height:24px}
+.topic-bar-fill{background:linear-gradient(90deg,var(--accent),#b36b3f);height:100%;border-radius:6px;display:flex;align-items:center;padding-left:0.5rem;color:#fff;font-size:0.75rem;font-weight:500;min-width:0;transition:width 0.6s ease}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:1rem 0}
+.pico-item{background:var(--bg);border-radius:6px;padding:0.75rem}
+.pico-label{font-size:0.7rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}
+.pico-value{font-size:0.85rem;color:var(--text);line-height:1.5}
+.badge{display:inline-block;padding:0.2rem 0.7rem;border-radius:12px;font-size:0.75rem;font-weight:600;margin-top:0.5rem}
+.badge-high{background:#d4edda;color:#155724}
+.badge-medium{background:#fff3cd;color:#856404}
+.badge-low{background:#e2e3e5;color:#383d41}
+.findings{margin:0.75rem 0;padding-left:1.25rem}
+.findings li{font-size:0.88rem;color:var(--text);line-height:1.7;margin-bottom:0.3rem}
+.keywords{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.75rem}
+.keyword-pill{background:var(--accent-soft);color:var(--accent);padding:0.15rem 0.6rem;border-radius:12px;font-size:0.75rem;font-weight:500}
+.category-section{margin-bottom:2.5rem}
+.category-title{font-size:1.15rem;font-weight:600;color:var(--accent);margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:0.5rem}
+.category-count{background:var(--accent-soft);color:var(--accent);font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:10px;font-weight:600}
+.report-footer{margin-top:3rem;padding-top:2rem;border-top:2px solid var(--line);text-align:center}
+.footer-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.footer-btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;transition:all 0.2s;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.footer-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.footer-btn.coffee{background:#ffdd00;border-color:#e6c800;color:#2b2118}
+.footer-btn.coffee:hover{background:#ffe533}
+.footer-note{color:var(--muted);font-size:0.8rem;margin-top:0.75rem}
+@media(max-width:640px){.pico-grid{grid-template-columns:1fr}.topic-row{flex-direction:column;align-items:flex-start}.topic-label{text-align:left;min-width:auto}.stats{flex-direction:column;align-items:center}.footer-links{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="report-header">
+    <div class="logo">&#128300;</div>
+    <h1>Poverty Imprint 研究日報</h1>
+    <p class="subtitle">貧窮印記：跨領域研究每日精選</p>
+    <p class="date">2026-12-02</p>
+    <div class="stats">
+      <span class="stat-item">&#128196; 30 篇文獻</span>
+      <span class="stat-item">&#9888; AI 分析暫時無法使用，僅顯示原始摘要</span>
+    </div>
+  </header>
+  <section class="papers-section">
+    <h2>&#128209; 文獻列表</h2>
+    
+    <div class="paper-card" data-pmid="43117551" style="animation-delay:0s">
+      <div class="paper-meta">
+        <span class="paper-journal">Int Arch Occup Environ Health</span>
+        <span class="paper-date">2026 Dec 1</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%201.%20doi%3A%2010.1007%2Fs00420-026-02263-x" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Adverse social behaviour and mental health in the European health and care workforce: elevated exposure without differential vulnerability.</h3>
+      <p class="paper-authors">Drishti E, Haxhija E, Kruja D, Shabani Z</p>
+      <p class="paper-abstract">PURPOSE: Health and care workers are disproportionately exposed to violence and harassment at work. It remains unclear whether they experience greater mental-health consequences from adverse social behaviour (ASB) than other workers. We examined whether the association between ASB and mental health differs between health and care workers and the rest of the European workforce. METHODS: Cross-sectional analysis of the European Working Conditions Survey 2024 (35 countries; n&amp;#x2009;=&amp;#x2009;36,644...</p>
+    </div>
+    <div class="paper-card" data-pmid="43116750" style="animation-delay:0.08s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Sch Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e70293.%20doi%3A%2010.1111%2Fjosh.70293" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Expansion of School-Based Mental Health and Wellbeing Supports: Association With Attendance and Academic Benchmarks.</h3>
+      <p class="paper-authors">Aralis HJ, Edwards NC, Tan P, Palmer AR et al.</p>
+      <p class="paper-abstract">BACKGROUND: With heightened concerns following the COVID-19 pandemic, school-based mental health supports have been identified as one potential strategy to improve attendance and academic achievement. The influx of school-based supports within one large, urban district provides a unique opportunity to characterize how these supports relate to improved student outcomes. METHODS: Observational data from 652 K-12 schools was used to determine whether greater increases in school supports from 2021-2...</p>
+    </div>
+    <div class="paper-card" data-pmid="43035104" style="animation-delay:0.16s">
+      <div class="paper-meta">
+        <span class="paper-journal">Pediatrics</span>
+        <span class="paper-date">2026 Dec 1</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e2026079368.%20doi%3A%2010.1542%2Fpeds.2026-079368" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Recognizing and Responding to Medical Neglect: Clinical Report.</h3>
+      <p class="paper-authors">Rosado N, Simonton K, Gavril AR, Council on Child Abuse and Neglect</p>
+      <p class="paper-abstract">Medical neglect occurs when a caregiver fails to provide or seek necessary medical care, resulting in harm or risk of harm to a child. This clinical report outlines key diagnostic criteria for medical neglect, emphasizing that medical nonadherence alone does not constitute neglect unless accompanied by (1) harm or risk of harm; (2) significant benefit from recommended care (when care is sought); (3) a favorable risk-benefit ratio; (4) demonstrated accessibility of care; and (5) clear communicati...</p>
+    </div>
+    <div class="paper-card" data-pmid="42977027" style="animation-delay:0.24s">
+      <div class="paper-meta">
+        <span class="paper-journal">Contemp Clin Trials</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.cct.2026.108520" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Evaluating Covered California&#39;s Grocery Support Program: A pragmatic randomized controlled trial of a food insecurity intervention.</h3>
+      <p class="paper-authors">Tucher EL, Meza-Badran M, Dionisio J, Priestley T et al.</p>
+      <p class="paper-abstract">BACKGROUND: In February 2025, the California health insurance marketplace began offering a grocery support program implemented as a pragmatic randomized controlled trial. METHODS: In this waitlist-control study, 6975 eligible members (chronic condition diagnosis, household income &amp;lt;250% of the federal poverty level, positive for food insecurity based on the validated two-item Hunger Vital Sign) were randomized to receive either: (1) a monthly distribution of funds on a card restricted for use ...</p>
+    </div>
+    <div class="paper-card" data-pmid="42967501" style="animation-delay:0.32s">
+      <div class="paper-meta">
+        <span class="paper-journal">Pediatrics</span>
+        <span class="paper-date">2026 Dec 1</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e2026077966.%20doi%3A%2010.1542%2Fpeds.2026-077966" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Literacy Promotion and Child Health: The Role of Reach Out and Read.</h3>
+      <p class="paper-authors">Needlman R, McFadden T, Jimenez ME, Ramachandran U et al.</p>
+      <p class="paper-abstract">This Special Article draws on a State of the Art Plenary, Literacy Promotion and Child Health: Reach Out and Read at 37, presented at the 2026 Pediatric Academic Societies meeting, which reviewed the evolution of Reach Out and Read (ROR) as a clinical intervention, a subject of research, and an increasingly incorporated component of pediatric primary care. The ROR model, supported by a national organization, now reaches 4.8 million children and families throughout the United States. Much of this...</p>
+    </div>
+    <div class="paper-card" data-pmid="42961712" style="animation-delay:0.4s">
+      <div class="paper-meta">
+        <span class="paper-journal">Clin Child Fam Psychol Rev</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1007%2Fs10567-026-00591-5" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">From Little Kids, Big Kids Grow: The Development of Emotion Regulation Abilities from Childhood to Adolescence.</h3>
+      <p class="paper-authors">Haidar J, McAloon J, Bulsara S</p>
+      <p class="paper-abstract">Less effective emotion regulation abilities during childhood represent a significant factor of risk for healthy child development. However, despite much research into less skilled emotion regulation abilities, findings about the outcomes of emotion regulation ability trajectories in adolescence are inconsistent. This may reflect methodological challenges in undertaking prospective longitudinal research, or a lack of clarity about factors that influence developmental outcomes. Therefore, we condu...</p>
+    </div>
+    <div class="paper-card" data-pmid="42935805" style="animation-delay:0.48s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Mood Anxiety Disord</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.xjmad.2026.100208" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Parenting as a moderator of the neural mechanisms between irritability and inhibition in young children.</h3>
+      <p class="paper-authors">Duran AN, Medina V, Dougherty LR, Wiggins JL</p>
+      <p class="paper-abstract">OBJECTIVE: Elevated irritability is a common and impairing feature of early childhood psychopathology and is closely linked to deficits in inhibitory control, alterations in fronto-limbic neural circuitry, and emotional and behavioral difficulties across development. Despite evidence implicating inhibition-related neural mechanisms in irritability, less is known about how environmental factors, particularly parenting behavior, shape these neural associations during this sensitive developmental w...</p>
+    </div>
+    <div class="paper-card" data-pmid="42876325" style="animation-delay:0.56s">
+      <div class="paper-meta">
+        <span class="paper-journal">Glob Health Action</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F16549716.2026.2748101" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Predicting neurodevelopmental delay among two-year-old infants in Northern Uganda.</h3>
+      <p class="paper-authors">Mukunya D, Ndeezi G, Namazzi G, Tylleskär T et al.</p>
+      <p class="paper-abstract">BACKGROUND: Data on neurodevelopmental disabilities in sub-Saharan Africa are scarce. Identifying children at the highest risk of neurodevelopmental delay could enable health workers to target these groups more effectively, improve resource allocation and programmatic focus. OBJECTIVE: To develop and assess a model for predicting neurodevelopmental delay among two-year-old infants in Northern Uganda using easily obtainable predictors. METHODS: We studied children born to women enrolled in a clus...</p>
+    </div>
+    <div class="paper-card" data-pmid="42700736" style="animation-delay:0.64s">
+      <div class="paper-meta">
+        <span class="paper-journal">Early Hum Dev</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.earlhumdev.2026.106646" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Early medical risk and childhood social protection are associated with adult outcomes after preterm birth.</h3>
+      <p class="paper-authors">Smith T, DiMarzio K, Vittner D, Granger DA et al.</p>
+      <p class="paper-abstract">OBJECTIVE: To examine how early medical risk and childhood caregiving environments relate to adult adaptive functioning, executive function, and social competence in a prospective cohort of individuals born preterm. STUDY DESIGN: Participants were drawn from a prospective longitudinal U.S. birth cohort recruited between 1985 and 1989 from a Level III neonatal ICU. Early medical risk was indexed using neonatal health indicators and cumulative medical and neurological complications from birth thro...</p>
+    </div>
+    <div class="paper-card" data-pmid="42607394" style="animation-delay:0.72s">
+      <div class="paper-meta">
+        <span class="paper-journal">Early Hum Dev</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.earlhumdev.2026.106642" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Sibling influence on childhood neurodevelopmental disorders: A cohort study in Taiwan.</h3>
+      <p class="paper-authors">Su YY, Chen CJ, Chen MH, Lin CC et al.</p>
+      <p class="paper-abstract">OBJECTIVE: Autism spectrum disorder (ASD), attention deficit hyperactivity disorder (ADHD), cerebral palsy (CP), and developmental delay are major childhood neurodevelopmental disorders. Sibling status and birth order may influence neurodevelopmental outcomes, yet population-based evidence remains limited. This study examined their associations with childhood neurodevelopmental disorder risks in a nationwide birth cohort. METHODS: We analyzed 2,045,178 live births from Taiwan&#39;s Birth Registratio...</p>
+    </div>
+    <div class="paper-card" data-pmid="43000005" style="animation-delay:0.8s">
+      <div class="paper-meta">
+        <span class="paper-journal">Child Abuse Negl</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.chiabu.2026.108399" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Social determinants and poly-victimization among street-connected children in South Asia: A scoping review.</h3>
+      <p class="paper-authors">Nandi R, Parker VL</p>
+      <p class="paper-abstract">BACKGROUND AND OBJECTIVE: Street-connected children in South Asia experience intersecting forms of adversity shaped by structural inequalities, including poverty, housing instability, educational exclusion, limited healthcare access, and political violence. These are social determinants of health (SDOH) that create conditions in which children are exposed to multiple and overlapping forms of maltreatment, referred to as poly-victimization. Yet regional evidence remains dispersed and undertheoriz...</p>
+    </div>
+    <div class="paper-card" data-pmid="42906399" style="animation-delay:0.88s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.119926" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">In the streets &quot;you must be hardened&quot;: Gendered and structural drivers of violence against women and children among families in street situations in Kenya.</h3>
+      <p class="paper-authors">Murphy K, Lachman JM, Kirwa S, Kiptui R et al.</p>
+      <p class="paper-abstract">PURPOSE: Violence against women (VAW) and children (VAC) are both causes and consequences of street life in Kenya. To inform violence prevention supports for families in street situations, this participatory research study sought to first understand what drives family VAW and VAC in the streets from the perspective of parents in street situations. METHODS: Guided by a Steering Committee and Parent Advisory Group (PAG), data collection included: (a) interviews with 20 mothers and 20 fathers; (b) ...</p>
+    </div>
+    <div class="paper-card" data-pmid="42900526" style="animation-delay:0.96s">
+      <div class="paper-meta">
+        <span class="paper-journal">Eur J Psychotraumatol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F20008066.2026.2735202" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Complex post-traumatic stress disorder in refugees, asylum seekers, and internally displaced people: a systematic review and meta-analysis.</h3>
+      <p class="paper-authors">Melkam M, Xu C, Maccallum F, Oestreich L</p>
+      <p class="paper-abstract">Background: Forcibly displaced populations, including refugees, asylum seekers, and internally displaced persons, are frequently exposed to severe, prolonged and repeated trauma from which escape is difficult or impossible. Such exposures increase the risk for complex post-traumatic stress disorder (CPTSD), defined by core PTSD symptoms alongside disturbances in self-organisation (DSO), including affective dysregulation, negative self-concept, and relational difficulties. However, the prevalence...</p>
+    </div>
+    <div class="paper-card" data-pmid="42866644" style="animation-delay:1.04s">
+      <div class="paper-meta">
+        <span class="paper-journal">Int J Nurs Stud Adv</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.ijnsa.2026.100688" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Supportive care needs of patients with proliferative diabetic retinopathy: A qualitative study.</h3>
+      <p class="paper-authors">Wang Y, Xiang W, Li N, Zeng J et al.</p>
+      <p class="paper-abstract">OBJECTIVES: This study aimed to explore the multidimensional supportive care needs of patients diagnosed with proliferative diabetic retinopathy (PDR) to inform patient-centered care strategies. METHODS: A descriptive descriptive phenomenological qualitative study was conducted at a tertiary eye care centre in Shenzhen, China.. Thirteen patients with PDR participated in semi-structured, in-depth interviews. Data were analysed using Colaizzi&#39;s seven-step phenomenological method. RESULTS: Six core...</p>
+    </div>
+    <div class="paper-card" data-pmid="42849079" style="animation-delay:1.12s">
+      <div class="paper-meta">
+        <span class="paper-journal">Women Birth</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.wombi.2026.102421" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Lived experiences of displaced pregnant women during armed conflict in Gaza: Implications for trauma-informed maternity care.</h3>
+      <p class="paper-authors">Abusafia B, Turan Z</p>
+      <p class="paper-abstract">INTRODUCTION: Armed conflict disrupts maternity care and exposes pregnant women to substantial physical, psychological, and social risks. Although increasing evidence has documented the effects of armed conflict on maternal health, little is known about the lived experiences of displaced pregnant women during the ongoing armed conflict in Gaza. This study explored the lived experiences of displaced pregnant women living in Gaza. METHODS: A descriptive phenomenological qualitative study was condu...</p>
+    </div>
+    <div class="paper-card" data-pmid="42824065" style="animation-delay:1.2s">
+      <div class="paper-meta">
+        <span class="paper-journal">SSM Popul Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.ssmph.2026.101969" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">More expansive state supplemental nutrition assistance program eligibility, intimate partner violence, and mental health during the preconception, prenatal, and postpartum periods.</h3>
+      <p class="paper-authors">Rodrigues M, Odems DS, Austin AE</p>
+      <p class="paper-abstract">BACKGROUND: Intimate partner violence (IPV) and depressive symptoms are major public health concerns during the preconception, prenatal, and postpartum periods and are shaped by both interpersonal and structural conditions, including economic hardship and food insecurity. State-level Supplemental Nutrition Assistance Program (SNAP) eligibility policies, including eliminating the SNAP asset test and increasing the SNAP income limit under broad-based categorical eligibility (BBCE), influence acces...</p>
+    </div>
+    <div class="paper-card" data-pmid="42699343" style="animation-delay:1.28s">
+      <div class="paper-meta">
+        <span class="paper-journal">Dialogues Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.dialog.2026.100344" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Heat, menstruation, and mental health in adolescence and young adulthood: Understudied in climate-health research.</h3>
+      <p class="paper-authors">Brimicombe C, Runkle JD, Mouchtouri B, Cattle C et al.</p>
+      <p class="paper-abstract">Ambient heat is an escalating climate-related hazard, yet its implications for menstruation and adolescent and young adult mental health remain understudied. Menstruating individuals face unique physiological and psychosocial challenges that may be intensified in the presence of heat stress. These challenges can be further shaped by stigma, period poverty, and developmental vulnerability, with potential implications for depression, anxiety, and psychological wellbeing. Heat exposure may disrupt ...</p>
+    </div>
+    <div class="paper-card" data-pmid="42663666" style="animation-delay:1.36s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Psychiatry Psychiatr Epidemiol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1007%2Fs00127-026-03180-7" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Economic hardship and mental health following a national trauma and amid ongoing conflict: a longitudinal cohort study.</h3>
+      <p class="paper-authors">Katsoty D, Greenwald Y, Neria Y, Knafo-Noam A et al.</p>
+      <p class="paper-abstract">PURPOSE: Exposure to war and terrorism increases the risk of mental health problems and often leads to economic hardship, which can further heighten psychological distress. This longitudinal study examined the extent of economic hardship experienced during the Israel-Hamas war following the October 7th terrorist attack, the severity of mental health symptoms over the first year of the war, and the associations and temporal directionality between economic hardship and mental health. METHODS: A re...</p>
+    </div>
+    <div class="paper-card" data-pmid="42628688" style="animation-delay:1.44s">
+      <div class="paper-meta">
+        <span class="paper-journal">Ann Vasc Surg</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.avsg.2026.08.004" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Clinical and Socioeconomic Predictors of Outcomes in Patients with Lower Extremity Vascular Trauma Requiring Operative Management.</h3>
+      <p class="paper-authors">Khan L, Taber S, Srinivasan A, Zielinski M et al.</p>
+      <p class="paper-abstract">BACKGROUND: Lower extremity vascular trauma (LEVT) carries a significant risk of limb loss and mortality. The influence of socioeconomic factors on outcomes remains less well defined. This study evaluated injury patterns and predictors of adverse outcomes among patients undergoing operative management for LEVT. METHODS: A retrospective review was performed of adults (&amp;gt;15 years) undergoing surgical intervention for LEVT between January 2011 and December 2022. Demographic, clinical, and neighbo...</p>
+    </div>
+    <div class="paper-card" data-pmid="42600540" style="animation-delay:1.52s">
+      <div class="paper-meta">
+        <span class="paper-journal">Clin Neurol Neurosurg</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.clineuro.2026.109619" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Association between stroke history, depression, and suicidal ideation: National health and nutrition examination survey, 2011-2018.</h3>
+      <p class="paper-authors">Akomaning E, Asaithambi G</p>
+      <p class="paper-abstract">OBJECTIVE: Stroke patients often have mental health comorbidities such as depression and suicidal ideation. Stroke is a leading cause of long-term disability and is associated with increased risk of death, with mental illness playing a large role in this relationship. However, the impact of stroke on suicidal ideation among individuals with co-morbid depression is not well understood. We aim to determine if stroke in combination with depression was associated with a higher prevalence and severit...</p>
+    </div>
+    <div class="paper-card" data-pmid="42411848" style="animation-delay:1.6s">
+      <div class="paper-meta">
+        <span class="paper-journal">Psychol Psychother</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1111%2Fpapt.70091" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Childhood trauma and adult life among women seeking therapy in Kabul: An interpretative phenomenological analysis.</h3>
+      <p class="paper-authors">Ebrahimi A, Goodarzi MA, Aflakseir A, Imani M et al.</p>
+      <p class="paper-abstract">OBJECTIVE: Childhood trauma has been widely associated with enduring psychological consequences; however, less is known about how such experiences are subjectively lived and made meaningful in contexts shaped by ongoing sociocultural adversity. This study explores how women seeking therapy in Kabul experience and interpret the enduring impact of childhood trauma in their adult lives. METHOD: A qualitative design grounded in Interpretative Phenomenological Analysis (IPA) was employed. Seven adult...</p>
+    </div>
+    <div class="paper-card" data-pmid="42314904" style="animation-delay:1.68s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Pediatr Adolesc Gynecol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jpag.2026.06.014" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Breaking Barriers: Assessing the Educational and Reproductive Health Implications of Period Poverty Among Secondary School Girls.</h3>
+      <p class="paper-authors">Alawode-Atoki RA, Esan DT</p>
+      <p class="paper-abstract">PURPOSE: Period poverty remains a critical yet underrecognized barrier to adolescent girls&#39; education, health, and psychosocial well-being. This review synthesizes current evidence on the educational, reproductive health, and psychosocial implications of period poverty among secondary school girls. METHODS: A narrative literature review was conducted using peer-reviewed articles and institutional reports published between 2015 and 2025. Studies examining menstrual hygiene management, access to m...</p>
+    </div>
+    <div class="paper-card" data-pmid="42284064" style="animation-delay:1.76s">
+      <div class="paper-meta">
+        <span class="paper-journal">Am Surg</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1177%2F00031348261451718" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Transportation Access as a Structural Determinant of Firearm Violence.</h3>
+      <p class="paper-authors">Altman J, Campbell A, Smith E, Persons E et al.</p>
+      <p class="paper-abstract">BackgroundTransportation access, a recently recognized key social determinant of health, has an understudied relationship to gun violence. We hypothesized that poor transportation access would be associated with increased firearm violence.MethodsThis cross-sectional analysis examined indices of transportation access using University of Minnesota Access Across America (UMAAA) data, which assigns separate rankings based on transit, auto, biking, and walking access scores. Violent firearm injuries ...</p>
+    </div>
+    <div class="paper-card" data-pmid="42168709" style="animation-delay:1.84s">
+      <div class="paper-meta">
+        <span class="paper-journal">AIDS Behav</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1007%2Fs10461-026-05177-4" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Housing Instability as a Barrier to HIV Viral Suppression: Evidence from a U.S. Systematic Review and Meta-analysis.</h3>
+      <p class="paper-authors">O&#39;Grady T, Eisenberg M, Weinberg S, Kussainova A et al.</p>
+      <p class="paper-abstract">Housing instability and homelessness remain pervasive structural determinants of poor HIV outcomes in the United States. People living with HIV (PLWH) who experience homelessness face intersecting barriers, including stigma, behavioral comorbidities, and fragmented care systems, that undermine antiretroviral therapy adherence and viral suppression (VS). To quantify the impact of homelessness on viral suppression, we conducted a systematic review and meta-analysis of U.S.-based studies published ...</p>
+    </div>
+    <div class="paper-card" data-pmid="41941502" style="animation-delay:1.92s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Health Psychol</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1177%2F13591053261436533" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The experiences of systemic invalidation in chronic pain care among socioeconomically disadvantaged individuals: An interpretative phenomenological study.</h3>
+      <p class="paper-authors">Moro C, Spicer S, Hobson-Merrett C</p>
+      <p class="paper-abstract">This study explored the lived experiences of individuals from socioeconomically disadvantaged communities living with chronic pain and prescribed pain-relief medication. Using Interpretative Phenomenological Analysis, eight participants were recruited from a single primary care network in England. Two Group Experiential Themes were developed. This paper reports one: From Dismissed to Disengaged: the trauma of seeking help, with three sub-themes: (1) &quot;Being fobbed off&quot; - dismissal across healthca...</p>
+    </div>
+    <div class="paper-card" data-pmid="41866314" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">AIDS Care</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F09540121.2026.2643353" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Subjective meanings of quality of life and related coping mechanisms: insights from a reflective thematic analysis among people living with HIV in Antwerp, Belgium.</h3>
+      <p class="paper-authors">Nöstlinger C, Scheerder G, Aerts M, Courjaret J et al.</p>
+      <p class="paper-abstract">Despite advances in HIV treatment, people living with HIV face intersecting health and social challenges shaping their quality of life (QoL). Little is known about how people living with HIV in Belgium conceptualise their quality QoL, cope with stressors, and experience their HIV care. We conducted 18 purposively sampled in-depth interviews, analysing them inductively using reflexive thematic analysis from an interpretative perspective. Participants described good QoL as a balance across physica...</p>
+    </div>
+    <div class="paper-card" data-pmid="41667754" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Can J Public Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.17269%2Fs41997-026-01157-2" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Effectiveness of the ATTACH™ program on Indigenous parents and their children exposed to intergenerational stress: pilot findings.</h3>
+      <p class="paper-authors">Dean KM, Hart JM, Bensler H, Chagnon-Greyeyes C et al.</p>
+      <p class="paper-abstract">INTERVENTION: The Attachment and Child Health (ATTACH&amp;#x2122;) program is a 10-12-week mentalization-based parenting intervention designed to increase parental reflective function (PRF), promote secure attachment, increase parent/child interaction quality, and improve child development outcomes in families at risk of poor health outcomes due to intergenerational stressors such as poverty, domestic violence, substance use and depression. RESEARCH QUESTION: What is the effect of the ATTACH&amp;#x2122;...</p>
+    </div>
+    <div class="paper-card" data-pmid="42270380" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Nihon Koshu Eisei Zasshi</span>
+        <span class="paper-date">2026 Nov 27</span>
+        <a class="paper-doi" href="https://doi.org/10.11236%2Fjph.25-142" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">[Factors affecting insomnia among community-dwelling older adults].</h3>
+      <p class="paper-authors">Shimada K, Iwasa H</p>
+      <p class="paper-abstract">Objectives&amp;#x3000;Insomnia is prevalent among older adults, individuals with depression, and women. It has been linked to hypertension and diabetes mellitus onset and increased risk of dementia, making it a major public health concern. It also affects quality of life and has broader social consequences, such as traffic accidents. The aim of this study was to identify the factors influencing insomnia among community-dwelling older adults using longitudinal data and provide insights to facilitate ...</p>
+    </div>
+    <div class="paper-card" data-pmid="42339848" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Glob Health Action</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F16549716.2026.2691385" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Cash transfers targeting adolescent wellbeing: a scoping review of the literature in low- and middle-income countries.</h3>
+      <p class="paper-authors">Crouch SH, Kolkenbeck-Ruh A, Kahn K, Micklesfield LK et al.</p>
+      <p class="paper-abstract">Creating healthy food environments is central to improving adolescent nutrition; a life-stage characterised by rapid growth, body composition changes and heightened nutrient requirements. In low- and middle-income countries (LMICs), cash transfer (CT) programmes are increasingly implemented as poverty-alleviation strategies to influence diet quality and related health behaviours by relaxing household budget constraints. While evidence demonstrates CT effects on nutrition and health in infancy an...</p>
+    </div>
+    <div class="paper-card" data-pmid="42866669" style="animation-delay:2s">
+      <div class="paper-meta">
+        <span class="paper-journal">SSM Popul Health</span>
+        <span class="paper-date">2026 Dec</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.ssmph.2026.101973" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Employment trajectories and biological aging: Racial and ethnic disparities in work instability and epigenetic age acceleration.</h3>
+      <p class="paper-authors">Lai WH, Lin TS, Cho TC, Meier HCS et al.</p>
+      <p class="paper-abstract">Racial and ethnic inequalities in healthy aging may reflect the cumulative biological toll of structural disadvantage. Employment is one life-course pathway through which this disadvantage is reproduced, yet most research relies on point-in-time measures rather than long-term work histories. Guided by the weathering hypothesis, this study examined whether life-course employment trajectories were patterned by race and ethnicity, whether they were associated with epigenetic age acceleration (EAA),...</p>
+    </div>
+  </section>
+  
+  <footer class="report-footer">
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" class="footer-btn" target="_blank" rel="noopener">&#127973; 李政洋身心診所首頁</a>
+      <a href="https://blog.leepsyclinic.com/" class="footer-btn" target="_blank" rel="noopener">&#128236; 訂閱電子報</a>
+      <a href="https://buymeacoffee.com/CYlee" class="footer-btn coffee" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+    </div>
+    <p class="footer-note">Poverty Imprint Research Daily &mdash; Powered by NVIDIA Nemotron</p>
+  </footer>
+</div>
+</body>
+</html>
