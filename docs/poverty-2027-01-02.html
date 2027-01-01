@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Poverty Imprint 研究日報 - 2027-01-02</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--accent-light:#f4e4d4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at top,#fff6ea 0%,var(--bg) 55%,#ead8c6 100%);color:var(--text);font-family:'Inter','Noto Serif TC',serif;line-height:1.7;padding:2rem 1rem;min-height:100vh}
+.container{max-width:880px;margin:0 auto}
+.report-header{text-align:center;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--line)}
+.logo{font-size:3rem;margin-bottom:0.5rem}
+h1{font-size:1.8rem;font-weight:700;color:var(--accent);font-family:'Noto Serif TC',serif;margin-bottom:0.25rem}
+h2{font-size:1.3rem;font-weight:600;color:var(--accent);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.1rem;font-weight:600;line-height:1.5;margin-bottom:0.5rem}
+.subtitle{color:var(--muted);font-size:0.95rem}
+.date{font-size:1.1rem;font-weight:600;color:var(--muted);margin-top:0.5rem}
+.stats{display:flex;gap:1.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.stat-item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0.5rem 1rem;font-size:0.85rem;color:var(--muted)}
+.paper-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;animation:fadeIn 0.6s ease-out both}
+.paper-card:nth-child(n){animation-delay:calc(var(--idx,0)*0.08s)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.paper-meta{display:flex;gap:0.75rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;font-size:0.8rem}
+.paper-journal{background:var(--accent);color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-weight:500;font-size:0.75rem}
+.paper-date{color:var(--muted)}
+.paper-doi{color:var(--accent);text-decoration:none;font-weight:500;border:1px solid var(--accent-soft);padding:0.1rem 0.5rem;border-radius:4px;font-size:0.75rem}
+.paper-doi:hover{background:var(--accent-soft)}
+.paper-title{color:var(--text);font-family:'Noto Serif TC',serif;font-size:1.05rem;font-weight:600;line-height:1.6}
+.paper-authors{color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem}
+.paper-abstract{color:var(--text);font-size:0.9rem;line-height:1.8;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--line)}
+.no-papers{color:var(--muted);text-align:center;padding:3rem 1rem;font-size:1rem}
+.overall-summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem;line-height:1.9;font-size:0.95rem}
+.topic-distribution{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
+.topic-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem}
+.topic-label{min-width:180px;font-size:0.85rem;color:var(--text);text-align:right;flex-shrink:0}
+.topic-bar{flex:1;background:var(--bg);border-radius:6px;overflow:hidden;height:24px}
+.topic-bar-fill{background:linear-gradient(90deg,var(--accent),#b36b3f);height:100%;border-radius:6px;display:flex;align-items:center;padding-left:0.5rem;color:#fff;font-size:0.75rem;font-weight:500;min-width:0;transition:width 0.6s ease}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:1rem 0}
+.pico-item{background:var(--bg);border-radius:6px;padding:0.75rem}
+.pico-label{font-size:0.7rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}
+.pico-value{font-size:0.85rem;color:var(--text);line-height:1.5}
+.badge{display:inline-block;padding:0.2rem 0.7rem;border-radius:12px;font-size:0.75rem;font-weight:600;margin-top:0.5rem}
+.badge-high{background:#d4edda;color:#155724}
+.badge-medium{background:#fff3cd;color:#856404}
+.badge-low{background:#e2e3e5;color:#383d41}
+.findings{margin:0.75rem 0;padding-left:1.25rem}
+.findings li{font-size:0.88rem;color:var(--text);line-height:1.7;margin-bottom:0.3rem}
+.keywords{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.75rem}
+.keyword-pill{background:var(--accent-soft);color:var(--accent);padding:0.15rem 0.6rem;border-radius:12px;font-size:0.75rem;font-weight:500}
+.category-section{margin-bottom:2.5rem}
+.category-title{font-size:1.15rem;font-weight:600;color:var(--accent);margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:0.5rem}
+.category-count{background:var(--accent-soft);color:var(--accent);font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:10px;font-weight:600}
+.report-footer{margin-top:3rem;padding-top:2rem;border-top:2px solid var(--line);text-align:center}
+.footer-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.footer-btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;transition:all 0.2s;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.footer-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.footer-btn.coffee{background:#ffdd00;border-color:#e6c800;color:#2b2118}
+.footer-btn.coffee:hover{background:#ffe533}
+.footer-note{color:var(--muted);font-size:0.8rem;margin-top:0.75rem}
+@media(max-width:640px){.pico-grid{grid-template-columns:1fr}.topic-row{flex-direction:column;align-items:flex-start}.topic-label{text-align:left;min-width:auto}.stats{flex-direction:column;align-items:center}.footer-links{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="report-header">
+    <div class="logo">&#128300;</div>
+    <h1>Poverty Imprint 研究日報</h1>
+    <p class="subtitle">貧窮印記：跨領域研究每日精選</p>
+    <p class="date">2027-01-02</p>
+    <div class="stats">
+      <span class="stat-item">&#128196; 16 篇文獻</span>
+      <span class="stat-item">&#9888; AI 分析暫時無法使用，僅顯示原始摘要</span>
+    </div>
+  </header>
+  <section class="papers-section">
+    <h2>&#128209; 文獻列表</h2>
+    
+    <div class="paper-card" data-pmid="43263218" style="animation-delay:0s">
+      <div class="paper-meta">
+        <span class="paper-journal">Pediatrics</span>
+        <span class="paper-date">2027 Jan 1</span>
+        <a class="paper-doi" href="https://doi.org/pii%3A%20e2026077540I.%20doi%3A%2010.1542%2Fpeds.2026-077540I" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The Emergence of Nurture Connection: A Field Catalyst for Social Change.</h3>
+      <p class="paper-authors">Willis DW, Hampton P, Horen N, Fortune B</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42659750" style="animation-delay:0.08s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Exp Child Psychol</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jecp.2026.106643" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Cognitive flexibility mediates the association between gross motor skills and Level-2 visual perspective taking in preschool children.</h3>
+      <p class="paper-authors">Xu X, Deng X, Chen C, Dou B et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42561769" style="animation-delay:0.16s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Exp Child Psychol</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jecp.2026.106600" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Longitudinal models of skill development: conceptual and statistical considerations.</h3>
+      <p class="paper-authors">Duncan RJ, Ernst J, Anderson KL, Purpura DJ et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43222002" style="animation-delay:0.24s">
+      <div class="paper-meta">
+        <span class="paper-journal">Health Psychol</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1037%2Fhea0001623" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Promoting population health and resilience as global threats to children rise.</h3>
+      <p class="paper-authors">Masten AS</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42997796" style="animation-delay:0.32s">
+      <div class="paper-meta">
+        <span class="paper-journal">Biol Psychiatry Glob Open Sci</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.bpsgos.2026.100831" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Outdoor Air Pollution Exposure Alters Fear Regulation and Fear-Related Neural Circuitry in Adolescence.</h3>
+      <p class="paper-authors">Zundel CG, Jakubiec A, Ely S, Carpenter C et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42929053" style="animation-delay:0.4s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Agromedicine</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F1059924X.2026.2750263" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The Triple Burden: Tramadol, NSAIDS, and Energy Drinks Among Agricultural Workers in La Gomera, Guatemala: An Anthropological Study.</h3>
+      <p class="paper-authors">Gómez-López D, Orozco F, Herrera S, Esteban M et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42778445" style="animation-delay:0.48s">
+      <div class="paper-meta">
+        <span class="paper-journal">Injury</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.injury.2026.113723" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">An evaluation of the variability in the number of high-level trauma centers per million people across the United States.</h3>
+      <p class="paper-authors">York WY, Wohl RB, Moore EE, Ahn J et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="41944854" style="animation-delay:0.56s">
+      <div class="paper-meta">
+        <span class="paper-journal">AIDS</span>
+        <span class="paper-date">2027 Jan 1</span>
+        <a class="paper-doi" href="https://doi.org/10.1097%2FQAD.0000000000004517" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Belief in the &#39;Undetectable equals Untransmissible&#39; statement and associations with stigma, mental health, and sexual satisfaction in people with HIV in the UK.</h3>
+      <p class="paper-authors">Palich R, Pelchen-Matthews A, Kall M, Sewell J et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="41864560" style="animation-delay:0.64s">
+      <div class="paper-meta">
+        <span class="paper-journal">J Am Acad Child Adolesc Psychiatry</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.jaac.2026.03.012" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Socioeconomic Consequences of Childhood Attention-Deficit/Hyperactivity Disorder: A Longitudinal Twin Study.</h3>
+      <p class="paper-authors">Mohan A, Iacono WG, McGue M, Nelson KM et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="41368864" style="animation-delay:0.72s">
+      <div class="paper-meta">
+        <span class="paper-journal">Death Stud</span>
+        <span class="paper-date">2027</span>
+        <a class="paper-doi" href="https://doi.org/10.1080%2F07481187.2025.2598324" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">&quot;It feels like the world is falling on your head&quot;: Exploring the link between financial instability, employment insecurity, and suicidality.</h3>
+      <p class="paper-authors">Cogan N, Rasmussen S, Russell K, Heap D et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43258194" style="animation-delay:0.8s">
+      <div class="paper-meta">
+        <span class="paper-journal">Health Place</span>
+        <span class="paper-date">2026 Dec 30</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.healthplace.2026.103790" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Emergency department utilization patterns following hurricane Helene in rural Appalachian North Carolina: An exploratory multilevel analysis.</h3>
+      <p class="paper-authors">Sugg MM, Blackburn C, Runkle J, Hardison-Moody A et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43257908" style="animation-delay:0.88s">
+      <div class="paper-meta">
+        <span class="paper-journal">PLoS One</span>
+        <span class="paper-date">2026</span>
+        <a class="paper-doi" href="https://doi.org/10.1371%2Fjournal.pone.0364921" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Determinants of depressive symptoms among Australian men: A longitudinal analysis using the Ten to Men study.</h3>
+      <p class="paper-authors">Sheferaw WE, Mohanty I, Mengesha Z, Alemayehu Gebremedhin T et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43262917" style="animation-delay:0.96s">
+      <div class="paper-meta">
+        <span class="paper-journal">Drug Alcohol Depend</span>
+        <span class="paper-date">2026 Dec 29</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.drugalcdep.2026.113484" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Past-year substance use treatment among US adults aged 18 to 64 by income, insurance, and disorder type.</h3>
+      <p class="paper-authors">Pedro MOP, Hasui S, Bruzelius E, Mauro C et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43262877" style="animation-delay:1.04s">
+      <div class="paper-meta">
+        <span class="paper-journal">Soc Sci Med</span>
+        <span class="paper-date">2026 Dec 29</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.socscimed.2026.120185" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The impact of legal financial obligations on health, criminal justice, and social outcomes: A scoping review.</h3>
+      <p class="paper-authors">Lindenfeld Z, Joss K, Rouhani S, Bather JR et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="42492040" style="animation-delay:1.12s">
+      <div class="paper-meta">
+        <span class="paper-journal">Am J Public Health</span>
+        <span class="paper-date">2027 Jan</span>
+        <a class="paper-doi" href="https://doi.org/10.2105%2FAJPH.2026.308566" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">Racial and Territorial Inequalities in Food Insecurity in One of the Largest Metropolises in Latin America: Rio de Janeiro, Brazil, 2023-2024.</h3>
+      <p class="paper-authors">Câmara JHR, de Castro Junior PCP, da Silva Luiz GB, Suéte Matos YAC et al.</p>
+      
+    </div>
+    <div class="paper-card" data-pmid="43262869" style="animation-delay:1.2s">
+      <div class="paper-meta">
+        <span class="paper-journal">Health Place</span>
+        <span class="paper-date">2026 Dec 31</span>
+        <a class="paper-doi" href="https://doi.org/10.1016%2Fj.healthplace.2026.103785" target="_blank" rel="noopener">DOI</a>
+      </div>
+      <h3 class="paper-title">The health implications of objective and subjective neighborhood measures: New insights from the REWARD study.</h3>
+      <p class="paper-authors">Li M, Xu W, Kamis C, Schultz A et al.</p>
+      
+    </div>
+  </section>
+  
+  <footer class="report-footer">
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" class="footer-btn" target="_blank" rel="noopener">&#127973; 李政洋身心診所首頁</a>
+      <a href="https://blog.leepsyclinic.com/" class="footer-btn" target="_blank" rel="noopener">&#128236; 訂閱電子報</a>
+      <a href="https://buymeacoffee.com/CYlee" class="footer-btn coffee" target="_blank" rel="noopener">&#9749; Buy me a coffee</a>
+    </div>
+    <p class="footer-note">Poverty Imprint Research Daily &mdash; Powered by NVIDIA Nemotron</p>
+  </footer>
+</div>
+</body>
+</html>
